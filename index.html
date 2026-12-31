@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f5f7"><title>JX Store</title>
+<style>
+:root{color-scheme:dark;--bg:#090a0d;--card:#17191f;--ink:#f5f6fa;--muted:#a0a4af;--blue:#3b9cff;--line:#30333c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:20px 18px 12px;position:sticky;top:0;background:#090a0ded;backdrop-filter:blur(18px);z-index:5}
+.top{display:flex;align-items:center;justify-content:space-between}.brand{font-size:28px;font-weight:800;letter-spacing:-1px}.admin{border:0;background:#182d48;color:#78baff;border-radius:20px;padding:9px 14px;font-weight:700}
+.search{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:#17191f;font-size:16px;outline:none;margin-top:14px}
+main{padding:0 18px 100px;max-width:760px;margin:auto}.hero{background:linear-gradient(135deg,#152c57,#2679df);color:white;border-radius:22px;padding:22px;margin-top:14px;min-height:145px}.hero small{opacity:.8}.hero h2{font-size:25px;margin:9px 0}.hero p{margin:0;opacity:.85}
+.tabs{display:flex;gap:8px;overflow:auto;margin:18px 0 8px}.tab{border:0;background:#292c35;color:#d7d9e0;padding:10px 16px;border-radius:20px;font-weight:700;white-space:nowrap}.tab.active{background:#f1f3f8;color:#101116}
+.sectionhead{display:flex;justify-content:space-between;align-items:center}.sectionhead h2{font-size:22px;margin:22px 0 12px}.count{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}.app{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid #ededf0;border-radius:17px;padding:12px}.ico{width:55px;height:55px;border-radius:14px;object-fit:cover;background:#292d37;flex:none}.meta{min-width:0;flex:1}.meta b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta small{display:block;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.get{border:0;border-radius:18px;background:#1a3554;color:#83bdff;padding:8px 17px;font-weight:800}
+.empty{color:var(--muted);padding:25px;text-align:center;background:#17191f;border-radius:16px}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(17,19,25,.94);backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px max(9px,env(safe-area-inset-bottom));z-index:8}
+nav button{border:0;background:none;color:#a0a4af;font-size:11px;font-weight:650;display:grid;gap:3px;justify-items:center}nav button span{font-size:20px}nav button.active{color:var(--blue)}
+dialog{border:0;border-radius:20px;width:min(92%,480px);padding:22px;box-shadow:0 20px 80px #0003;max-height:88vh;overflow:auto}dialog::backdrop{background:#0007}dialog h2{margin:0 0 14px;font-size:21px}label{display:block;font-size:13px;color:#c2c5ce;margin:12px 0 5px}input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;font:inherit;background:#17191f}textarea{min-height:75px;resize:vertical}.actions{display:flex;gap:8px;margin-top:16px}.primary,.secondary,.danger{border:0;border-radius:11px;padding:11px 15px;font-weight:750}.primary{background:var(--blue);color:white;flex:1}.secondary{background:#292c35;color:#f1f3f8}.danger{background:#492329;color:#ffb7c0}.hint{font-size:12px;color:var(--muted);line-height:1.5}.adminrow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);gap:8px}.adminrow span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+
+
+@media(min-width:600px){.grid{grid-template-columns:1fr 1fr}.hero{min-height:170px}}
+
+.site-header{padding:16px 18px 13px;position:sticky;top:0;background:rgba(9,10,13,.94);backdrop-filter:blur(20px);z-index:5;border-bottom:1px solid rgba(90,105,135,.16)}
+.header-main{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand-wrap{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{width:48px;height:48px;flex:none;border-radius:15px;background:linear-gradient(145deg,#102d55,#07152d);border:1px solid #1765b7;box-shadow:0 5px 20px #087cf033;display:grid;place-items:center}
+.brand-mark svg{width:43px;height:43px}
+.brand-copy{min-width:0}.brand{font-size:25px;font-weight:850;letter-spacing:-1.1px;line-height:1.05;color:#f7f9ff}.brand-copy small{display:block;font-size:9px;letter-spacing:2px;font-weight:800;color:#5baeff;margin-top:4px}
+.header-actions{display:flex;align-items:center;gap:7px;flex:none}
+.profile-chip,.admin{display:flex;align-items:center;gap:6px;border:1px solid #23466d;background:#14243a;color:#9acbff;border-radius:22px;padding:9px 11px;font-size:12px;font-weight:800;white-space:nowrap}
+.profile-chip-icon{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#244b78;color:#d8edff;font-size:14px}
+.admin{background:#182d48;border-color:#244e7d}
+.search-wrap{position:relative;margin-top:13px}
+.search{margin-top:0;padding:12px 42px 12px 42px;border:1px solid #303847;border-radius:15px;background:#151820;color:#f5f6fa;font-size:15px;width:100%;outline:none}
+.search:focus{border-color:#278be9;box-shadow:0 0 0 3px #1685f822}
+.search-symbol{position:absolute;left:14px;top:50%;transform:translateY(-53%);font-size:25px;color:#8d9bad;pointer-events:none}
+.search-tag{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:10px;font-weight:900;letter-spacing:1px;color:#5baeff;background:#10233b;border:1px solid #244a75;border-radius:7px;padding:4px 6px;pointer-events:none}
+
+
+.wallet-card{margin-top:14px;padding:19px 20px 15px;border-radius:22px;color:#f7fbff;background:radial-gradient(circle at 90% 5%,#2779e8 0,transparent 34%),linear-gradient(130deg,#071a3d 0%,#0b397b 55%,#0759c8 100%);border:1px solid #287fe9;box-shadow:0 12px 30px #006eff20;overflow:hidden;position:relative}
+.wallet-card:after{content:"";position:absolute;width:155px;height:155px;border:1px solid #ffffff18;border-radius:50%;right:-48px;bottom:-82px;box-shadow:0 0 0 18px #ffffff08,0 0 0 38px #ffffff06}
+.wallet-top,.wallet-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
+.wallet-top small{font-size:10px;letter-spacing:1.5px;color:#b8d9ff;font-weight:800}
+.wallet-top h2{font-size:19px;margin:5px 0 0}
+.wallet-chip{border:1px solid #ffffff55;background:#ffffff18;border-radius:8px;padding:6px 9px;font-size:9px;letter-spacing:1.2px;font-weight:900}
+.wallet-label{font-size:12px;color:#c6dcfa;margin-top:19px}
+.wallet-balance{font-size:39px;font-weight:850;letter-spacing:-1px;margin:2px 0 13px}
+.wallet-balance span{font-size:12px;letter-spacing:1px;color:#c6dcfa}
+.wallet-bottom{border-top:1px solid #ffffff35;padding-top:11px;font-size:11px;color:#e1edff}
+.wallet-mark{font-size:17px;font-weight:950;font-style:italic}
+.wallet-note{font-size:10px;color:#c4dcff;margin-top:9px;position:relative;z-index:1}
+
+</style></head>
+<body>
+<header class="site-header">
+ <div class="header-main">
+  <div class="brand-wrap">
+   <div class="brand-mark" aria-label="JX Store logo">
+    <svg viewBox="0 0 64 64" role="img" aria-hidden="true">
+     <defs><linearGradient id="jxBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#24c5ff"/><stop offset="1" stop-color="#0755e9"/></linearGradient></defs>
+     <path d="M17 23h30l-3 31H20z" fill="url(#jxBlue)" stroke="#56c8ff" stroke-width="1.5"/>
+     <path d="M23 24v-7a9 9 0 0 1 18 0v7" fill="none" stroke="#25baff" stroke-width="4" stroke-linecap="round"/>
+     <path d="M25 34h5v10h-5m11-10 7 10m0-10-7 10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+   </div>
+   <div class="brand-copy"><div class="brand">JX Store</div><small>YOUR APP MARKET</small></div>
+  </div>
+  <div class="header-actions">
+   <button class="profile-chip" id="headerProfile" aria-label="Open profile"><span class="profile-chip-icon">♙</span><span>Profile</span></button>
+   <button class="admin" id="adminBtn"><span aria-hidden="true">⚙</span> Admin</button>
+  </div>
+ </div>
+ <div class="search-wrap"><span class="search-symbol">⌕</span><input id="search" class="search" placeholder="অ্যাপ ও গেম খুঁজুন"><span class="search-tag">JX</span></div>
+</header>
+<main id="homeView">
+<section class="wallet-card" aria-label="JX Store simulated wallet">
+ <div class="wallet-top"><div><small>JX STORE</small><h2>My Wallet</h2></div><div class="wallet-chip">JX</div></div>
+ <div class="wallet-balance" style="margin-top:24px">＄99,999,999,999,999</div>
+</section>
+<div class="tabs"><button class="tab active" data-cat="Today">Today</button><button class="tab" data-cat="Apps">Apps</button><button class="tab" data-cat="Games">Games</button></div>
+<div class="sectionhead"><h2 id="heading">আজকের পছন্দ</h2><span class="count" id="count"></span></div><div id="appGrid" class="grid"></div>
+
+
+</main>
+
+<section id="profileView" style="display:none;min-height:calc(100vh - 190px);padding-top:22px">
+ <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+  <button class="secondary" id="profileHome">← Home</button>
+  <h2 style="margin:0">My Profile</h2>
+ </div>
+ <div class="app" style="display:block;text-align:center;padding:24px">
+  <img id="profilePagePhoto" alt="Profile photo" style="width:104px;height:104px;border-radius:50%;object-fit:cover;background:#292d37">
+  <h2 id="profilePageName" style="margin:12px 0 4px">Your Name</h2>
+  <p id="profilePageEmail" style="color:var(--muted);margin:0 0 14px"></p>
+  <div style="display:inline-block;text-align:left;background:#20232b;border:1px solid #343844;border-radius:14px;padding:13px 18px;min-width:220px">
+   <small style="color:#a0a4af">JX STORE MEMBER ID</small>
+   <div id="memberIdText" style="font-size:20px;font-weight:850;letter-spacing:1px;margin-top:5px">JX-000000</div>
+  </div>
+  <p class="hint" style="margin-top:16px">এটি JX Store-এর নিজস্ব সদস্য নম্বর; সরকারি NID নয়।</p>
+  <button class="primary" id="editProfile" style="max-width:260px;margin-top:10px">Edit Profile</button>
+ </div>
+</section>
+
+<div id="walletToast" role="status" style="display:none;position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:40;background:#14243a;border:1px solid #347fc4;color:#eaf4ff;padding:11px 16px;border-radius:13px;box-shadow:0 8px 30px #0008;font-size:13px;white-space:nowrap">Demo charge: $1 fake USD</div>
+<nav><button class="active" id="navHome"><span>⌂</span>Home</button><button data-cat="Games"><span>🎮</span>Games</button><button data-cat="Apps"><span>▦</span>Apps</button><button id="navSearch"><span>⌕</span>Search</button><button id="navProfile"><span>♙</span>Profile</button></nav>
+
+<dialog id="profileDialog"><h2 id="profileDialogTitle">তোমার প্রোফাইল তৈরি করো</h2>
+ <p class="hint">JX Store ব্যবহার শুরু করতে নাম ও Gmail ঠিকানা দিতে হবে। ছবি চাইলে যোগ করতে পারো।</p>
+ <div style="display:flex;align-items:center;gap:14px;margin:12px 0">
+  <img id="profilePreview" src="" alt="Profile photo" style="width:68px;height:68px;border-radius:50%;object-fit:cover;background:#292d37">
+  <div style="flex:1"><label>প্রোফাইল ছবি (ঐচ্ছিক)</label><input id="profilePhoto" type="file" accept="image/*"></div>
+ </div>
+ <label>তোমার নাম *</label><input id="profileName" maxlength="40" required placeholder="নিজের নাম লিখুন">
+ <label>Gmail ঠিকানা *</label><input id="profileEmail" type="email" required placeholder="example@gmail.com">
+ <p class="hint">Gmail ঠিকানাটি শুধু প্রোফাইলে দেখানো হবে; Gmail-এ লগইন বা ঠিকানা যাচাই করা হবে না।</p>
+ <div class="actions"><button class="secondary" id="closeProfile">Cancel</button><button class="primary" id="saveProfile">Save & Continue</button></div>
+</dialog>
+
+<dialog id="loginDialog"><h2>Admin Login</h2><p class="hint" id="loginHint">Admin Panel খুলতে পাসওয়ার্ড দিন। প্রথমবার হলে নতুন পাসওয়ার্ড সেট করুন।</p><label>পাসওয়ার্ড</label><input id="adminPass" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড লিখুন"><div class="actions"><button class="secondary" id="cancelLogin">Cancel</button><button class="primary" id="loginSubmit">Continue</button></div></dialog>
+<dialog id="adminDialog"><h2>Admin Panel</h2><form id="appForm"><input type="hidden" id="editId"><label>অ্যাপের নাম *</label><input id="appName" required placeholder="যেমন: Example App"><label>আইকন URL</label><input id="appIcon" type="url" placeholder="https://example.com/icon.png"><label>বিবরণ</label><textarea id="appDesc" placeholder="অ্যাপ সম্পর্কে সংক্ষেপে লিখুন"></textarea><label>ক্যাটাগরি</label><select id="appCategory"><option>Apps</option><option>Games</option></select><label>ডাউনলোড লিংক *</label><input id="appLink" type="url" required placeholder="Google Play অথবা সরাসরি APK URL"><p class="hint">Play Store লিংক দিলে Play Store খুলবে। সরাসরি APK URL দিলে সেই ফাইল ডাউনলোডের চেষ্টা হবে।</p><div class="actions"><button type="button" class="secondary" id="logoutBtn">Lock Admin</button><button class="primary">Save App</button></div></form><h2 style="font-size:18px;margin-top:24px">তোমার যোগ করা অ্যাপ</h2><div id="adminList"></div><div class="actions"><button class="secondary" id="closeAdmin">Close</button></div></dialog>
+
+<script>
+const $=id=>document.getElementById(id), APPS_KEY='jxstore_apps_v1', PASS_KEY='jxstore_admin_pass_v1';
+
+let category='Today', apps=JSON.parse(localStorage.getItem(APPS_KEY)||'[]');
+
+
+const demo=[
+{id:'sample-youtube',name:'YouTube',desc:'ভিডিও দেখুন ও উপভোগ করুন',category:'Apps',icon:'https://www.gstatic.com/youtube/img/branding/youtubelogo/svg/youtubelogo.svg',link:'https://play.google.com/store/apps/details?id=com.google.android.youtube'},
+{id:'sample-whatsapp',name:'WhatsApp',desc:'মেসেজ ও কল করার অ্যাপ',category:'Apps',icon:'https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg',link:'https://play.google.com/store/apps/details?id=com.whatsapp'},
+{id:'sample-subway',name:'Subway Surfers',desc:'জনপ্রিয় রানিং গেম',category:'Games',icon:'https://play-lh.googleusercontent.com/0F8G0z8Yx3p2x0yq6w',link:'https://play.google.com/store/apps/details?id=com.kiloo.subwaysurf'}
+];
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function validUrl(s){try{let u=new URL(s);return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}}
+
+
+const PROFILE_KEY='jxstore_fake_profile_v2';
+let profileData=JSON.parse(localStorage.getItem(PROFILE_KEY)||'null');
+function makeMemberId(){return 'JX-'+Math.random().toString(36).slice(2,8).toUpperCase()}
+function defaultAvatar(){return 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"%3E%3Ccircle cx="40" cy="40" r="40" fill="%23292d37"/%3E%3Ccircle cx="40" cy="30" r="13" fill="%239aa3b2"/%3E%3Cpath d="M14 75c2-17 12-25 26-25s24 8 26 25" fill="%239aa3b2"/%3E%3C/svg%3E'}
+function loadProfileForm(){
+ $('profileName').value=profileData?.name||'';
+ $('profileEmail').value=profileData?.email||'';
+ $('profilePreview').src=profileData?.photo||defaultAvatar();
+ $('profilePreview').dataset.pending='';
+ $('profileDialogTitle').textContent=profileData?'Edit Profile':'তোমার প্রোফাইল তৈরি করো';
+ $('closeProfile').style.display=profileData?'':'none';
+}
+function showProfilePage(){
+ if(!profileData){openProfileSetup();return}
+ $('homeView').style.display='none';$('profileView').style.display='block';
+ $('profilePagePhoto').src=profileData.photo||defaultAvatar();
+ $('profilePageName').textContent=profileData.name;
+ $('profilePageEmail').textContent=profileData.email;
+ $('memberIdText').textContent=profileData.memberId;
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.id==='navProfile'));
+ window.scrollTo(0,0);
+}
+function showHome(){
+ $('profileView').style.display='none';$('homeView').style.display='block';
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.id==='navHome'));
+ window.scrollTo(0,0);
+}
+function openProfileSetup(){loadProfileForm();$('profileDialog').showModal()}
+$('profilePhoto').onchange=e=>{
+ const f=e.target.files&&e.target.files[0];if(!f)return;
+ if(!f.type.startsWith('image/')){alert('একটি ছবি নির্বাচন করুন।');return}
+ if(f.size>2*1024*1024){alert('ছবিটি ২ MB-এর ছোট রাখুন।');e.target.value='';return}
+ const reader=new FileReader();reader.onload=()=>{$('profilePreview').src=reader.result;$('profilePreview').dataset.pending=reader.result};reader.readAsDataURL(f);
+};
+$('saveProfile').onclick=()=>{
+ const name=$('profileName').value.trim(),email=$('profileEmail').value.trim();
+ if(!name){alert('তোমার নাম লিখুন।');return}
+ if(!/^[^\s@]+@gmail\.com$/i.test(email)){alert('একটি সঠিক Gmail ঠিকানা দিন।');return}
+ profileData={name,email,photo:$('profilePreview').dataset.pending||profileData?.photo||'',memberId:profileData?.memberId||makeMemberId()};
+ localStorage.setItem(PROFILE_KEY,JSON.stringify(profileData));$('profileDialog').close();
+ if($('profileView').style.display==='block')showProfilePage();
+};
+$('editProfile').onclick=openProfileSetup;
+$('navHome').onclick=()=>{category='Today';document.querySelectorAll('[data-cat]').forEach(x=>x.classList.toggle('active',x.dataset.cat==='Today'));render();showHome()};
+$('navProfile').onclick=showProfilePage;
+$('headerProfile').onclick=showProfilePage;
+$('profileHome').onclick=showHome;
+window.addEventListener('load',()=>{if(!profileData)openProfileSetup()});
+function render(){
+ let q=$('search').value.trim().toLowerCase(), all=[...demo,...apps];
+ let list=all.filter(a=>(category==='Today'||a.category===category)&&(`${a.name} ${a.desc||''}`).toLowerCase().includes(q));
+ $('heading').textContent=category==='Today'?'আজকের পছন্দ':category==='Games'?'জনপ্রিয় গেম':'জনপ্রিয় অ্যাপ';$('count').textContent=list.length+' items';
+ $('appGrid').innerHTML=list.length?list.map(a=>`<article class="app"><img class="ico" src="${esc(a.icon||'')}" onerror="this.style.display='none'" alt=""><div class="meta"><b>${esc(a.name)}</b><small>${esc(a.desc||a.category)}</small></div><button class="get" data-id="${esc(a.id)}">GET</button></article>`).join(''):'<div class="empty">কোনো অ্যাপ পাওয়া যায়নি। Admin থেকে অ্যাপ যোগ করুন।</div>';
+ document.querySelectorAll('.get').forEach(b=>b.onclick=()=>{
+ let a=all.find(x=>x.id===b.dataset.id),u=validUrl(a?.link);
+ if(!u){alert('এই অ্যাপের লিংকটি সঠিক নয়।');return}
+ if(!confirm('এই অ্যাপটি খুলতে $1 কাটবে। চালিয়ে যাবেন?'))return;
+ let spent=Number(localStorage.getItem('jxstore_fake_usd_spent')||0)+1;
+ localStorage.setItem('jxstore_fake_usd_spent',String(spent));
+ const toast=$('walletToast');toast.textContent='$1 কাটা হয়েছে';toast.style.display='block';
+ clearTimeout(window.jxToastTimer);window.jxToastTimer=setTimeout(()=>toast.style.display='none',1800);
+ window.open(u,'_blank','noopener,noreferrer');
+});
+}
+function save(){localStorage.setItem(APPS_KEY,JSON.stringify(apps));render();renderAdmin()}
+function renderAdmin(){$('adminList').innerHTML=apps.length?apps.map(a=>`<div class="adminrow"><span>${esc(a.name)}</span><div><button class="secondary" data-edit="${esc(a.id)}">Edit</button> <button class="danger" data-del="${esc(a.id)}">Delete</button></div></div>`).join(''):'<p class="hint">এখনো কোনো অ্যাপ যোগ করা হয়নি।</p>';
+document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editApp(b.dataset.edit));document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(confirm('অ্যাপটি মুছে ফেলবেন?')){apps=apps.filter(a=>a.id!==b.dataset.del);save()}})}
+$('adminBtn').onclick=()=>{$('adminPass').value='';$('loginHint').textContent=localStorage.getItem(PASS_KEY)?'Admin Panel খুলতে পাসওয়ার্ড দিন।':'প্রথমবার একটি Admin পাসওয়ার্ড তৈরি করুন।';$('loginDialog').showModal()};
+$('cancelLogin').onclick=()=>$('loginDialog').close();
+$('loginSubmit').onclick=()=>{let p=$('adminPass').value;if(p.length<6){alert('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন।');return}let saved=localStorage.getItem(PASS_KEY);if(!saved){localStorage.setItem(PASS_KEY,p)}else if(saved!==p){alert('ভুল পাসওয়ার্ড।');return}$('loginDialog').close();$('appForm').reset();$('editId').value='';renderAdmin();$('adminDialog').showModal()};
+function editApp(id){let a=apps.find(x=>x.id===id);if(!a)return;$('editId').value=a.id;$('appName').value=a.name;$('appIcon').value=a.icon||'';$('appDesc').value=a.desc||'';$('appCategory').value=a.category;$('appLink').value=a.link;window.scrollTo(0,0)}
+$('appForm').onsubmit=e=>{e.preventDefault();let name=$('appName').value.trim(),link=validUrl($('appLink').value.trim()),icon=$('appIcon').value.trim();if(!name||!link){alert('অ্যাপের নাম ও সঠিক HTTP/HTTPS লিংক দিন।');return}if(icon&&!validUrl(icon)){alert('আইকনের URL সঠিক নয়।');return}let id=$('editId').value||('jx-'+Date.now()),item={id,name,icon,desc:$('appDesc').value.trim(),category:$('appCategory').value,link};let i=apps.findIndex(x=>x.id===id);if(i>=0)apps[i]=item;else apps.unshift(item);save();$('appForm').reset();$('editId').value='';alert('অ্যাপ সংরক্ষণ হয়েছে।')};
+$('logoutBtn').onclick=()=>$('adminDialog').close();$('closeAdmin').onclick=()=>$('adminDialog').close();
+document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{category=b.dataset.cat;document.querySelectorAll('[data-cat]').forEach(x=>x.classList.toggle('active',x.dataset.cat===category));render()});
+$('search').oninput=render;$('navSearch').onclick=()=>{$('search').focus();window.scrollTo({top:0,behavior:'smooth'})};
+render();
+</script></body></html>
